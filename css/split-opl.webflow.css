@@ -1,0 +1,365 @@
+a {
+  color: #848d96;
+  text-decoration: none;
+}
+
+.body {
+  display: block;
+  overflow: scroll;
+  max-height: 100vh;
+  background-color: #0b1c2f;
+  font-family: Inter, sans-serif;
+}
+
+.leftcontent {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  padding-right: 0px;
+  padding-left: 0px;
+}
+
+.columns {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  height: 100vh;
+  max-height: 100vh;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-content: flex-start;
+  -ms-flex-line-pack: start;
+  align-content: flex-start;
+}
+
+.name {
+  margin-bottom: 40px;
+  color: #47bec7;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.bold-text {
+  font-weight: 600;
+}
+
+.tagline {
+  margin-bottom: 40px;
+  color: #ddd;
+  font-size: 58px;
+  line-height: 100%;
+}
+
+.bio {
+  margin-bottom: 40px;
+  font-family: Lora, sans-serif;
+  color: #848d96;
+  font-size: 21px;
+  line-height: 140%;
+}
+
+.text-block-2 {
+  margin-bottom: 20px;
+  color: #485462;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.list {
+  font-family: Lora, sans-serif;
+  color: #848d96;
+  font-size: 16px;
+  line-height: 160%;
+}
+
+.credit {
+  color: #485462;
+  font-size: 13px;
+}
+
+.rightcontent {
+  overflow: auto;
+  padding: 120px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-align-self: center;
+  -ms-flex-item-align: center;
+  -ms-grid-row-align: center;
+  align-self: center;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+
+.content {
+  overflow: auto;
+}
+
+.links {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  min-width: 100%;
+  margin-bottom: 40px;
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 auto;
+  -ms-flex: 0 auto;
+  flex: 0 auto;
+}
+
+.bio-links {
+  text-decoration: none;
+}
+
+.credit-links {
+  color: #485462;
+}
+
+.image {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0px;
+  display: block;
+  min-height: 100vh;
+  min-width: 100%;
+  -webkit-align-self: flex-start;
+  -ms-flex-item-align: start;
+  align-self: flex-start;
+  -webkit-box-flex: 0;
+  -webkit-flex: 0 auto;
+  -ms-flex: 0 auto;
+  flex: 0 auto;
+  background-image: url('../images/robin.webp');
+  background-position: 50% 50%;
+  background-size: cover;
+  -o-object-fit: cover;
+  object-fit: cover;
+  filter: brightness(75%);
+  transition: filter 0.8s ease, transform 0.8s ease;
+}
+
+/* Clip the zoomed portrait; unlike overflow: hidden, clip keeps position: sticky working. */
+.leftcontent {
+  overflow: clip;
+}
+
+.leftcontent:hover .image {
+  filter: brightness(100%);
+  transform: scale(1.03);
+}
+
+/* Touch screens have no hover, so show the portrait at full brightness there. */
+@media (hover: none) {
+  .image {
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Links: a teal underline slides in on hover. */
+.bio-links,
+.credit-links {
+  background-image: linear-gradient(#47bec7, #47bec7), linear-gradient(currentColor, currentColor);
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px, 100% 1px;
+  transition: color 0.3s ease, background-size 0.3s ease;
+}
+
+.credit-links {
+  background-size: 0% 1px, 0% 1px;
+}
+
+.bio-links:hover,
+.credit-links:hover {
+  color: #47bec7;
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Icon row with labels that appear on hover. */
+.icon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.icon-link {
+  position: relative;
+  display: inline-flex;
+  color: #848d96;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.icon-link svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-link::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  color: #485462;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.icon-link:hover,
+.icon-link:focus-visible {
+  color: #47bec7;
+  transform: translateY(-2px);
+}
+
+.icon-link:hover::after,
+.icon-link:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Entrance fade, replacing the Webflow interaction script. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 1s ease both;
+}
+
+.fade-in-delayed {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+
+  .image,
+  .icon-link,
+  .icon-link::after,
+  .bio-links,
+  .credit-links {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .leftcontent {
+    display: block;
+    -o-object-position: 50% 0%;
+    object-position: 50% 0%;
+  }
+
+  .columns {
+    display: block;
+  }
+
+  .rightcontent {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .links {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+  }
+
+  .column {
+    margin-bottom: 20px;
+  }
+
+  .column-2 {
+    margin-bottom: 20px;
+  }
+
+  .image {
+    position: static;
+    height: 420px;
+    max-height: 50vh;
+    min-height: auto;
+    background-position: 50% 0%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .name {
+    margin-bottom: 20px;
+  }
+
+  .rightcontent {
+    padding: 60px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .bold-text {
+    font-size: 42px;
+    line-height: 42px;
+  }
+
+  .bio {
+    font-size: 16px;
+  }
+
+  .credit {
+    font-size: 12px;
+  }
+
+  .rightcontent {
+    padding: 30px;
+  }
+
+  .image {
+    height: 240px;
+    max-height: 30vh;
+  }
+}
+
