@@ -19,7 +19,11 @@
 <body>
   <nav class="topnav" id="topnav">
     <a class="brand" href="index.html"><span class="brand-arrow" aria-hidden="true">&larr;</span> Robin Chan</a>
-    <div class="topnav-links">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="topnav-links">
+      <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="topnav-links" id="topnav-links">
       <a href="#about">About</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
@@ -36,11 +40,12 @@
           <div class="eyebrow">Dr. Robin Chan</div>
           <h1>Research</h1>
           <p class="hero-sub">Computer Vision &amp; AI<br>Postdoc @ TU Berlin<a class="hero-mail" id="hero-mail" href="#"></a></p>
+          <!-- Text links on desktop; icons only on small screens. Icons: Lucide (ISC license). -->
           <nav class="hero-links">
-            <a href="#about">About</a>
-            <a href="#publications">Publications</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
+            <a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>About</span></a>
+            <a href="#publications" aria-label="Publications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Publications</span></a>
+            <a href="#experience" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Experience</span></a>
+            <a href="#education" aria-label="Education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Education</span></a>
           </nav>
         </div>
       </div>
@@ -395,6 +400,7 @@
       var y = window.scrollY;
       var pastHero = y > hero.offsetHeight - 80;
       topnav.classList.toggle("shown", pastHero);
+      if (!pastHero) setMenu(false);
       toTop.classList.toggle("shown", pastHero);
       // In the header at first; once scrolling starts it floats at the bottom of the screen,
       // switching to the dark outline when the light page is behind it.
@@ -406,6 +412,26 @@
         heroBg.style.transform = "translateY(" + (y * 0.35) + "px)";
       }
     }
+    // Small screens: the top bar's links live in a dropdown behind the menu button.
+    var menuToggle = document.getElementById("menu-toggle");
+    function setMenu(open) {
+      topnav.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    menuToggle.addEventListener("click", function () {
+      setMenu(!topnav.classList.contains("menu-open"));
+    });
+    document.querySelectorAll(".topnav-links a").forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("click", function (event) {
+      if (!topnav.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setMenu(false);
+    });
+
     // The mouse icon stays at the bottom: each click jumps to the next section or publication year.
     var scrollCue = document.getElementById("scroll-cue");
     var targets = document.querySelectorAll(".section, .year-group");
